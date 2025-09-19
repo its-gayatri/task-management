@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Task</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style> 
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #374151;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #4f46e5;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4f46e5;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: #4f46e5;
+            outline: none;
+            box-shadow: 0 0 5px rgba(79, 70, 229, 0.5);
+        }
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            width: 100%;
+        }
+        button:hover {
+            background: #4338ca;
+            transform: translateY(-2px);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .optional {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+    </style> 
+</head>
+<body>
+    <div class="container">
+        <h2>Add New Task</h2>
+        <form action="/add-task" method="post">
+            <div class="form-group">
+                <label for="task-title">Task Title <span class="optional">(required)</span></label>
+                <input type="text" id="task-title" name="title" required>
+            </div>
+            <div class="form-group">
+                <label for="task-description">Description <span class="optional">(required)</span></label>
+                <textarea id="task-description" name="description" rows="4" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="task-priority">Priority <span class="optional">(required)</span></label>
+                <select id="task-priority" name="priority" required>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="task-due-date">Due Date <span class="optional">(required)</span></label>
+                <input type="date" id="task-due-date" name="due_date" required>
+            </div>
+            <div class="form-group">
+                <label for="task-assignee">Assignee <span class="optional">(optional)</span></label>
+                <input type="text" id="task-assignee" name="assignee">
+            </div>
+            <div class="form-group">
+                <label for="task-tags">Tags <span class="optional">(optional)</span></label>
+                <input type="text" id="task-tags" name="tags" placeholder="e.g., work, personal">
+            </div>
+            <div class="form-group">
+                <label for="task-attachments">Attachments <span class="optional">(optional)</span></label>
+                <input type="file" id="task-attachments" name="attachments">
+            </div>
+            <button type="submit">Add Task</button>
+        </form>
+    </div>
+</body>
+</html>
